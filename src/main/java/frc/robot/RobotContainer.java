@@ -30,8 +30,8 @@ public class RobotContainer {
 
     operatorController.a().whileTrue(climbSystem.UpCommand());
     operatorController.b().whileTrue(climbSystem.downCommand());
-    operatorController.x().whileTrue(climbSystem.InCommand());
-    operatorController.y().whileTrue(climbSystem.outCommand());
+    operatorController.x().whileTrue(shooterSystem.ShooterShoot());
+    operatorController.y().whileTrue(intakeSystem.intakeCommand());
 
   }
 
