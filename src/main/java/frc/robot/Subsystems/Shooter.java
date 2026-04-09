@@ -13,6 +13,7 @@ public class Shooter extends SubsystemBase {
 
   SparkMax HoodFlap = new SparkMax(13, MotorType.kBrushless);
   SparkMax TowerMotor = new SparkMax(14, MotorType.kBrushless);
+  SparkMax ConveyMotor = new SparkMax(15, MotorType.kBrushless);
 
   /** Creates a new Shooter. */
   public Shooter() {}
@@ -34,6 +35,10 @@ public class Shooter extends SubsystemBase {
 
   void TowerPower(double Towerpower){
     TowerMotor.setVoltage(Towerpower);
+  }
+
+  void ConveyPower(double ConveyPower){
+    ConveyMotor.setVoltage(ConveyPower);
   }
 
   public Command ShooterShoot(){
@@ -60,5 +65,14 @@ public class Shooter extends SubsystemBase {
       //this.shootmotor(0)
     });
   
+  }
+
+  public Command towerCommand(){
+    this.startEnd(
+      () -> {
+        this.TowerPower(4);
+      }
+    
+    , null);
   }
 }
